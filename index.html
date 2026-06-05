@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>わたし発信ブランドロゴ診断</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="floating-motif motif-moon" aria-hidden="true"></div>
+    <div class="floating-motif motif-star star-one" aria-hidden="true">✦</div>
+    <div class="floating-motif motif-star star-two" aria-hidden="true">✧</div>
+    <div class="floating-motif motif-flower flower-one" aria-hidden="true">✿</div>
+    <div class="floating-motif motif-flower flower-two" aria-hidden="true">✿</div>
+
+    <main class="app-frame">
+      <section id="startScreen" class="screen start-screen is-active" aria-labelledby="appTitle">
+        <div class="hero-card">
+          <p class="eyebrow">Gemini New Moon Logo Guide</p>
+          <h1 id="appTitle">わたし発信<br>ブランドロゴ診断</h1>
+          <p class="subtitle">
+            質問に答えるだけで<br>
+            あなたらしいブランドの方向性と<br>
+            ロゴ作成用プロンプトがわかる
+          </p>
+          <div class="message-box">
+            <p>
+              このアプリは、双子座新月のテーマである
+              「自分の言葉で魅力を伝える」
+              「軽やかに表現する」
+              「あなたらしい発信を形にする」
+              ことをサポートする診断アプリです。
+            </p>
+          </div>
+          <button id="startButton" class="primary-button" type="button">
+            診断をはじめる
+          </button>
+        </div>
+      </section>
+
+      <section id="questionScreen" class="screen question-screen" aria-labelledby="questionTitle">
+        <div class="screen-heading">
+          <p class="eyebrow">Brand Logo Questions</p>
+          <h2 id="questionTitle">あなたらしさを言葉にする質問</h2>
+          <p>直感で選んで大丈夫です。入力欄は短い言葉でもきれいに結果へ反映されます。</p>
+        </div>
+
+        <form id="diagnosisForm" class="question-form">
+          <div id="questionList" class="question-list"></div>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">診断結果を見る</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen" aria-labelledby="resultTitle">
+        <div class="screen-heading">
+          <p class="eyebrow">Your Brand Logo Guide</p>
+          <h2 id="resultTitle">診断結果</h2>
+          <p>ロゴの設計書として、ワーク中や画像生成AIへの入力にそのまま使えます。</p>
+        </div>
+
+        <div class="result-layout">
+          <article class="result-card result-main">
+            <p class="result-label">あなたのブランドタイプ</p>
+            <h3 id="typeName"></h3>
+            <p id="brandImage"></p>
+          </article>
+
+          <article class="result-card">
+            <h3>魅力の伝え方</h3>
+            <p id="communicationStyle"></p>
+          </article>
+
+          <article class="result-card moon-message">
+            <h3>双子座新月メッセージ</h3>
+            <p id="moonMessage"></p>
+          </article>
+
+          <article class="result-card">
+            <h3>おすすめカラー</h3>
+            <div id="colorPalette" class="color-palette"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>おすすめフォントイメージ</h3>
+            <p id="fontImage"></p>
+          </article>
+
+          <article class="result-card">
+            <h3>おすすめモチーフ</h3>
+            <div id="motifList" class="tag-list"></div>
+          </article>
+
+          <article class="result-card wide-card">
+            <h3>ロゴの方向性</h3>
+            <p id="logoDirection"></p>
+          </article>
+
+          <article class="result-card prompt-card wide-card">
+            <h3>ロゴ作成用プロンプト</h3>
+            <textarea id="logoPrompt" readonly></textarea>
+            <div class="result-actions">
+              <button id="copyButton" class="primary-button" type="button">プロンプトをコピー</button>
+              <button id="restartButton" class="secondary-button" type="button">もう一度診断する</button>
+            </div>
+            <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
